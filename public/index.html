@@ -29,7 +29,7 @@
   <div id="main-nav">
     <div class="nav-inner">
       <nav class="nav-left" aria-label="Primary navigation">
-        <a class="govph" href="https://www.gov.ph" target="_blank" rel="noopener">GOVPH</a>
+        <span class="govph">GOVPH</span>
         <ul class="top-links">
           <li><a href="#top" class="active">Home</a></li>
           <li><a href="#about">About</a></li>
@@ -222,27 +222,21 @@
               <div id="out-track" class="result-area" hidden></div>
             </article>
 
-            <!-- Partner portals (open redirect) -->
+            <!-- Shared link opener (open redirect) -->
             <article class="service-card" id="portals">
               <div class="card-head">
                 <span class="card-icon" aria-hidden="true">&#127760;</span>
                 <div>
-                  <h3>Government Portals</h3>
-                  <p class="card-desc">Official links to partner portals and open-data resources.</p>
+                  <h3>Shared Link Opener</h3>
+                  <p class="card-desc">Open a portal link shared with you by a BDS office.</p>
                 </div>
               </div>
-              <ul class="portal-links">
-                <li><a href="https://www.gov.ph/" target="_blank" rel="noopener">GOV.PH <span aria-hidden="true">&#8599;</span></a></li>
-                <li><a href="https://www.officialgazette.gov.ph/" target="_blank" rel="noopener">Official Gazette <span aria-hidden="true">&#8599;</span></a></li>
-                <li><a href="https://www.foi.gov.ph/" target="_blank" rel="noopener">Freedom of Information Portal <span aria-hidden="true">&#8599;</span></a></li>
-                <li><a href="https://data.gov.ph/" target="_blank" rel="noopener">Open Data Portal <span aria-hidden="true">&#8599;</span></a></li>
-              </ul>
               <!-- VULNERABLE: open redirect. The url parameter is passed straight to /api/redirect. -->
               <form id="redirect-form" class="inline-form" action="/api/redirect" method="get">
-                <input id="redirect-url" name="url" aria-label="Portal link to open" placeholder="Or open a shared portal link (https://…)" autocomplete="off">
+                <input id="redirect-url" name="url" aria-label="Shared link to open" placeholder="Paste a shared link (https://…)" autocomplete="off">
                 <button type="submit" class="btn-secondary">Open</button>
               </form>
-              <p class="hint">Official portals open directly. Shared links are routed through the portal&rsquo;s redirect service.</p>
+              <p class="hint">Links shared by BDS offices open through the portal&rsquo;s redirect service.</p>
             </article>
 
             <!-- GWT Assist entry (server-side template injection) -->
@@ -440,7 +434,7 @@
           <li><a href="#directory">Personnel Directory</a></li>
           <li><a href="#helpdesk">ICT Helpdesk</a></li>
           <li><a href="#track">Document Request Tracking</a></li>
-          <li><a href="#portals">Government Portals</a></li>
+          <li><a href="#portals">Shared Link Opener</a></li>
           <li><a href="#feedback">Citizen Feedback</a></li>
         </ul>
       </div>
@@ -472,12 +466,6 @@
         <div class="std-block">
           <strong>About GOVPH</strong>
           <p>Learn more about the Philippine government, its structure, how government works, and the people behind it.</p>
-          <div class="std-links">
-            <a href="https://www.gov.ph" target="_blank" rel="noopener">GOV.PH</a>
-            <a href="https://www.officialgazette.gov.ph" target="_blank" rel="noopener">Official Gazette</a>
-            <a href="https://www.foi.gov.ph" target="_blank" rel="noopener">FOI Portal</a>
-            <a href="https://data.gov.ph" target="_blank" rel="noopener">Open Data Portal</a>
-          </div>
         </div>
       </div>
     </div>

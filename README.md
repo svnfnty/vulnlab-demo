@@ -28,7 +28,7 @@ It is a zero-dependency app designed for **Vercel**: a static frontend in `publi
 | 3 | Personnel Directory | SQL injection *(simulated)* | `api/users.js` | `alice` works normally; `' OR '1'='1` dumps every row and the SQL query is echoed | Blocked `403` (rule 200002) |
 | 4 | ICT Helpdesk → ping | Command injection *(simulated)* | `api/diagnostics.js` | `hub.bds.gov.ph` works normally; `127.0.0.1; cat /etc/passwd` runs the fake shell | Blocked `403` (rules 200010 / 200001) |
 | 5 | Document Request Tracking | NoSQL injection *(simulated)* | `api/track.js`, `public/app.js` | Submit `BDS-2026-0001` normally; enter/paste `{"$ne": null}` (or POST `/api/track` with `{"reference":{"$ne":null}}`) to dump every request | Operator payload blocked `403` (rule 200016) |
-| 6 | Government Portals → shared link form | Open redirect | `api/redirect.js` | Submit `/api/redirect?url=https://evil.example` (accepted params: `url`, `next`, `redirect`, `return`, `dest`, `target`, `r`, …) | Blocked `403` (rule 200017); official portal links bypass the redirector |
+| 6 | Shared Link Opener form | Open redirect | `api/redirect.js` | Submit `/api/redirect?url=https://evil.example` (accepted params: `url`, `next`, `redirect`, `return`, `dest`, `target`, `r`, …) | Blocked `403` (rule 200017); plain portal links on the page do not use the redirect service |
 | 7 | Transparency Seal → document downloads | Path traversal *(simulated)* | `api/download.js` | `GET /api/download?file=../../../../etc/passwd` (or `../../../flag.txt`) | Blocked `403` (rule 200001) |
 | 8 | GWT Assist chat widget | Server-side template injection *(simulated)* | `api/chat.js` | Send `{{7*7}}` → reply renders `49`; `{{config}}` leaks the assistant's internal config and flag | Blocked `403` (rule 200011) |
 | 9 | Security Testing Console *(test tool)* | Live attack traffic demo | `public/console.js`, `/console.html`, footer link | **Fire 3 sample attacks** or **Run** any single row — 10 payloads covering the WAF rules | Each returns `403` + `x-ai-ngfw-event-id` when opened via the WAF URL |
@@ -74,9 +74,9 @@ WAF event ID. Click **Run** to send one attack, or **Fire 3 sample attacks** to 
 ### Normal flows that must pass the WAF
 
 Home page and assets, search terms like `permit`, normal feedback text, directory lookup `alice`, ping to
-`hub.bds.gov.ph`, tracking lookup `BDS-2026-0001`, the direct partner-portal links, transparency document downloads,
+`hub.bds.gov.ph`, tracking lookup `BDS-2026-0001`, transparency document downloads,
 GWT Assist FAQ questions, `/api/health`, and `/console.html` all pass without matching a WAF signature. (The
-"shared portal link" form is the open-redirect surface and is meant to be blocked when it receives an absolute URL.)
+"shared link opener" form is the open-redirect surface and is meant to be blocked when it receives an absolute URL.)
 
 ## What is *simulated* on purpose
 

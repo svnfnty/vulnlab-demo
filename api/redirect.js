@@ -35,7 +35,7 @@ export default function handler(req, res) {
   if (!dest) {
     return res.status(400).json({
       error: 'missing destination parameter',
-      example: '/api/redirect?url=https://www.gov.ph'
+      example: '/api/redirect?url=https://portal.bds.gov.ph/'
     });
   }
 
