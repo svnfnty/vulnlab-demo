@@ -20,8 +20,20 @@
   }
 
   async function api(path, options = {}) {
-    const res = await fetch(path, options);
+    // Ask for an HTML response so the WAF's full-page block screen is returned
+    // instead of its JSON API form when a request is denied.
+    const headers = new Headers(options.headers || {});
+    if (!headers.has('Accept')) headers.set('Accept', 'text/html');
+    const res = await fetch(path, { ...options, headers });
     const text = await res.text();
+    const contentType = res.headers.get('content-type') || '';
+    if (contentType.includes('text/html')) {
+      // Replace the page with the server's HTML response (e.g. WAF block page).
+      document.open();
+      document.write(text);
+      document.close();
+      return new Promise(() => {});
+    }
     let data;
     try { data = JSON.parse(text); } catch { data = text; }
     return { status: res.status, data };

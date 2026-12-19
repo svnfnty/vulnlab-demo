@@ -62,6 +62,8 @@ WAF event ID. Click **Run** to send one attack, or **Fire 3 sample attacks** to 
 ### About the WAF cooldown
 
 * The WAF blocks the request (it does not flag the whole site). Benign traffic from the same IP still passes.
+* A blocked browser request gets the WAF's full-page **Access denied** screen rather than a message rendered by the
+  portal. For the fetch-based forms the browser asks for `text/html`, so the WAF's block page replaces the page.
 * However, the WAF puts a **source IP** into an escalating cooldown after **4 blocks in 60 s** (10 minutes,
   doubling on repeat). While that cooldown is active, every request from that IP — including normal page views —
   receives `429` with `Retry-After`.
