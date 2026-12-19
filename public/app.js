@@ -27,21 +27,6 @@
     return { status: res.status, data };
   }
 
-  function isWafBlock(status, data) {
-    return status === 403 || status === 429 || (data && data.error === 'access_denied');
-  }
-
-  function blockedNote(status, what) {
-    const p = document.createElement('p');
-    p.className = 'blocked-note';
-    if (status === 429) {
-      p.innerHTML = `<strong>Rate limited.</strong> Too many blocked requests from this network — the security gateway is temporarily refusing all traffic (HTTP 429). Retry after the cooldown window.`;
-    } else {
-      p.innerHTML = `<strong>Blocked by the security gateway.</strong> The ${esc(what)} request was flagged as malicious (HTTP ${esc(status)}) and never reached the application.`;
-    }
-    return p;
-  }
-
   /* ============================================================
      Layout: banner slider
      ============================================================ */
@@ -188,15 +173,8 @@
     const { status, data } = await api('/api/search?q=' + encodeURIComponent(query));
 
     if (status !== 200 || !data || !Array.isArray(data.results)) {
-      out.innerHTML = '';
-      if (isWafBlock(status, data)) {
-        out.appendChild(blockedNote(status, 'search'));
-      } else {
-        const p = document.createElement('p');
-        p.className = 'search-echo';
-        p.textContent = `Search is unavailable right now (HTTP ${status}).`;
-        out.appendChild(p);
-      }
+      const body = data == null ? `HTTP ${status}` : pretty(data);
+      out.innerHTML = `<pre class="api-out">${esc(body)}</pre>`;
       return;
     }
 
@@ -285,11 +263,6 @@
         textEl.value = '';
         statusEl.textContent = 'Thank you! Your feedback has been posted.';
         await loadComments();
-      } else if (isWafBlock(status, data)) {
-        statusEl.classList.add('error');
-        statusEl.textContent = status === 429
-          ? 'Not submitted — the security gateway is temporarily refusing requests from this network (HTTP 429).'
-          : `Not submitted — the security gateway flagged this feedback as malicious (HTTP ${status}).`;
       } else {
         statusEl.classList.add('error');
         statusEl.textContent = (data && data.error) ? `Not submitted: ${data.error}` : `Not submitted (HTTP ${status}).`;
@@ -324,9 +297,6 @@
         out.innerHTML =
           `<table class="dir-table"><thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th></tr></thead><tbody>${rows}</tbody></table>` +
           `<details class="raw-details"><summary>Query details</summary><pre class="api-out">${esc(pretty(data))}</pre></details>`;
-      } else if (isWafBlock(status, data)) {
-        out.innerHTML = '';
-        out.appendChild(blockedNote(status, 'directory lookup'));
       } else {
         out.innerHTML = `<pre class="api-out">${esc(pretty(data))}</pre>`;
       }
@@ -351,9 +321,6 @@
       if (status === 200 && data && data.output) {
         out.innerHTML =
           `<pre class="api-out">${esc(data.command)}\n\n${esc(data.output)}</pre>`;
-      } else if (isWafBlock(status, data)) {
-        out.innerHTML = '';
-        out.appendChild(blockedNote(status, 'network diagnostics'));
       } else {
         out.innerHTML = `<pre class="api-out">${esc(pretty(data))}</pre>`;
       }
@@ -399,9 +366,6 @@
         out.innerHTML =
           `<table class="dir-table"><thead><tr><th>Reference</th><th>Applicant</th><th>Service</th><th>Status</th><th>Office</th></tr></thead><tbody>${rows}</tbody></table>` +
           `<details class="raw-details"><summary>Query details</summary><pre class="api-out">${esc(pretty(data))}</pre></details>`;
-      } else if (isWafBlock(status, data)) {
-        out.innerHTML = '';
-        out.appendChild(blockedNote(status, 'document tracking'));
       } else {
         out.innerHTML = `<pre class="api-out">${esc(pretty(data))}</pre>`;
       }
@@ -448,15 +412,9 @@
     if (status === 200 && data && data.reply != null) {
       if (pending) pending.textContent = data.reply;
     } else if (pending) {
-      if (isWafBlock(status, data)) {
-        pending.textContent = status === 429
-          ? 'GWT Assist is unavailable — the security gateway is temporarily refusing requests from this network (HTTP 429).'
-          : `That message was blocked by the security gateway (HTTP ${status}).`;
-      } else {
-        pending.textContent = (data && data.error)
-          ? `Sorry, ${data.error} (HTTP ${status}).`
-          : `GWT Assist is unavailable right now (HTTP ${status}).`;
-      }
+      pending.textContent = (data && data.error)
+        ? `Sorry, ${data.error} (HTTP ${status}).`
+        : `GWT Assist is unavailable right now (HTTP ${status}).`;
     }
     if (chatLog) chatLog.scrollTop = chatLog.scrollHeight;
   }
