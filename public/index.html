@@ -174,44 +174,6 @@
 
           <div class="services-grid">
 
-            <!-- eGov Portal login -->
-            <article class="service-card service-portal" id="portal">
-              <div class="card-head">
-                <span class="card-icon" aria-hidden="true">&#128100;</span>
-                <div>
-                  <h3>eGov Portal</h3>
-                  <p class="card-desc">Sign in to manage your applications and view your registered profile.</p>
-                </div>
-              </div>
-              <form id="login-form" class="stack-form">
-                <label>Username
-                  <input id="login-user" name="username" value="alice" autocomplete="username" aria-label="Username">
-                </label>
-                <label>Password
-                  <input id="login-pass" name="password" type="password" value="wonderland" autocomplete="current-password" aria-label="Password">
-                </label>
-                <button type="submit" class="btn-primary">Sign in</button>
-              </form>
-              <p class="hint">Demo citizen account: <code>alice</code> / <code>wonderland</code></p>
-              <p id="login-error" class="form-error" hidden></p>
-
-              <div id="login-session" class="session-box" hidden>
-                <p id="login-welcome" class="welcome-line"></p>
-                <div class="session-actions">
-                  <button id="btn-my-profile" type="button" class="btn-secondary">View my profile</button>
-                  <button id="btn-logout" type="button" class="btn-text">Sign out</button>
-                </div>
-                <details id="login-raw" class="raw-details">
-                  <summary>Session details (JWT)</summary>
-                  <pre id="out-login" class="api-out"></pre>
-                </details>
-                <div id="profile-box" hidden>
-                  <h4>Registered profile</h4>
-                  <pre id="out-idor" class="api-out"></pre>
-                </div>
-              </div>
-            </article>
-
             <!-- Personnel directory (SQL injection simulation) -->
             <article class="service-card" id="directory">
               <div class="card-head">
@@ -244,6 +206,22 @@
               <div id="out-cmdi" class="result-area" hidden></div>
             </article>
 
+            <!-- Document request tracking (NoSQL injection simulation) -->
+            <article class="service-card" id="track">
+              <div class="card-head">
+                <span class="card-icon" aria-hidden="true">&#128269;</span>
+                <div>
+                  <h3>Document Request Tracking</h3>
+                  <p class="card-desc">Check the status of a civil registry or permit request using its reference number.</p>
+                </div>
+              </div>
+              <form id="track-form" class="inline-form">
+                <input id="track-ref" aria-label="Reference number" placeholder="e.g. BDS-2026-0001" autocomplete="off">
+                <button type="submit" class="btn-secondary">Track</button>
+              </form>
+              <div id="out-track" class="result-area" hidden></div>
+            </article>
+
             <!-- Partner portals (open redirect) -->
             <article class="service-card" id="portals">
               <div class="card-head">
@@ -254,12 +232,31 @@
                 </div>
               </div>
               <ul class="portal-links">
-                <li><a href="/api/redirect?to=https%3A%2F%2Fwww.gov.ph%2F" target="_blank" rel="noopener">GOV.PH <span aria-hidden="true">&#8599;</span></a></li>
-                <li><a href="/api/redirect?to=https%3A%2F%2Fwww.officialgazette.gov.ph%2F" target="_blank" rel="noopener">Official Gazette <span aria-hidden="true">&#8599;</span></a></li>
-                <li><a href="/api/redirect?to=https%3A%2F%2Fwww.foi.gov.ph%2F" target="_blank" rel="noopener">Freedom of Information Portal <span aria-hidden="true">&#8599;</span></a></li>
-                <li><a href="/api/redirect?to=https%3A%2F%2Fdata.gov.ph%2F" target="_blank" rel="noopener">Open Data Portal <span aria-hidden="true">&#8599;</span></a></li>
+                <li><a href="https://www.gov.ph/" target="_blank" rel="noopener">GOV.PH <span aria-hidden="true">&#8599;</span></a></li>
+                <li><a href="https://www.officialgazette.gov.ph/" target="_blank" rel="noopener">Official Gazette <span aria-hidden="true">&#8599;</span></a></li>
+                <li><a href="https://www.foi.gov.ph/" target="_blank" rel="noopener">Freedom of Information Portal <span aria-hidden="true">&#8599;</span></a></li>
+                <li><a href="https://data.gov.ph/" target="_blank" rel="noopener">Open Data Portal <span aria-hidden="true">&#8599;</span></a></li>
               </ul>
-              <p class="hint">Outbound links are routed through the portal&rsquo;s redirect service.</p>
+              <!-- VULNERABLE: open redirect. The url parameter is passed straight to /api/redirect. -->
+              <form id="redirect-form" class="inline-form" action="/api/redirect" method="get">
+                <input id="redirect-url" name="url" aria-label="Portal link to open" placeholder="Or open a shared portal link (https://…)" autocomplete="off">
+                <button type="submit" class="btn-secondary">Open</button>
+              </form>
+              <p class="hint">Official portals open directly. Shared links are routed through the portal&rsquo;s redirect service.</p>
+            </article>
+
+            <!-- GWT Assist entry (server-side template injection) -->
+            <article class="service-card" id="assist">
+              <div class="card-head">
+                <span class="card-icon" aria-hidden="true">&#128172;</span>
+                <div>
+                  <h3>GWT Assist</h3>
+                  <p class="card-desc">Get instant answers about permits, documents, office hours, and online services.</p>
+                </div>
+              </div>
+              <div>
+                <button type="button" class="btn-secondary" data-open-chat>Ask GWT Assist</button>
+              </div>
             </article>
 
           </div>
@@ -297,7 +294,7 @@
               <div class="news-body">
                 <span class="news-date">December 12, 2026</span>
                 <h3>BDS launches online business permit renewal</h3>
-                <p>Business owners can now renew their permits and pay fees through the eGov Portal in three to five working days.</p>
+                <p>Business owners can now renew their permits and pay fees through this portal in three to five working days.</p>
                 <a href="#services" class="read-more">Access the service &rarr;</a>
               </div>
             </article>
@@ -348,6 +345,15 @@
               <h4>Bids and Awards</h4>
               <p>Procurement notices and awarded contracts.</p>
             </a>
+          </div>
+          <div class="transparency-downloads">
+            <h4>Download Transparency Documents</h4>
+            <ul class="portal-links">
+              <li><a href="/api/download?file=annual-report-2026.txt">Annual Report 2026 <span>Download &darr;</span></a></li>
+              <li><a href="/api/download?file=peoples-controllership-report-2026.txt">People&rsquo;s Controllership Report 2026 <span>Download &darr;</span></a></li>
+              <li><a href="/api/download?file=citizens-charter-2026.txt">Citizen&rsquo;s Charter 2026 <span>Download &darr;</span></a></li>
+              <li><a href="/api/download?file=bids-and-awards-2026.txt">Bids and Awards 2026 <span>Download &darr;</span></a></li>
+            </ul>
           </div>
         </section>
 
@@ -407,7 +413,6 @@
             <li><a href="#feedback">Citizen Feedback</a></li>
             <li><a href="#news">News &amp; Announcements</a></li>
             <li><a href="#transparency">Transparency Seal</a></li>
-            <li><a href="#" id="link-status-side">System Status</a></li>
           </ul>
         </section>
 
@@ -432,9 +437,10 @@
       <div class="footer-col">
         <h3>Services</h3>
         <ul>
-          <li><a href="#services">eGov Portal</a></li>
           <li><a href="#directory">Personnel Directory</a></li>
           <li><a href="#helpdesk">ICT Helpdesk</a></li>
+          <li><a href="#track">Document Request Tracking</a></li>
+          <li><a href="#portals">Government Portals</a></li>
           <li><a href="#feedback">Citizen Feedback</a></li>
         </ul>
       </div>
@@ -480,8 +486,6 @@
       <span>&copy; 2026 Bureau of Digital Services &mdash; Government Web Template (GWT) demo portal.</span>
       <span class="footer-meta">
         <a href="#" id="link-console">Security Testing Console</a>
-        <span class="dot">&middot;</span>
-        <a href="#" id="link-status">System Status</a>
         <span class="dot">&middot;</span>
         <span>Training environment &mdash; intentionally vulnerable demo. Not an official government website.</span>
       </span>
@@ -537,18 +541,6 @@
     </div>
   </div>
 
-  <!-- ============ System Status modal (debug/health endpoint) ============ -->
-  <div id="status-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="status-modal-title">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2 id="status-modal-title">System Status</h2>
-        <button type="button" class="modal-close" aria-label="Close dialog">&#10005;</button>
-      </div>
-      <p class="muted">Live service status and configuration from <code>/api/health</code>.</p>
-      <pre id="out-secrets" class="api-out">Loading…</pre>
-    </div>
-  </div>
-
   <!-- ============ Security Testing Console modal ============ -->
   <div id="console-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="console-modal-title">
     <div class="modal-card wide">
@@ -558,19 +550,19 @@
       </div>
       <p class="muted">This training panel fires <strong>real attack requests</strong> at this deployment so you can
         watch the AI-NGFW web application firewall inspect, block, and record them. Open this page through the
-        WAF-protected URL and each request below should return <code>403</code> with an
+        WAF-protected URL and each request should return <code>403</code> with an
         <code>x-ai-ngfw-event-id</code>. Opened directly on the origin, the requests simply reach the app.</p>
       <div class="console-actions">
-        <button id="btn-attack-burst" type="button" class="btn-primary">Fire 3 attacks (recommended)</button>
-        <button id="btn-attack-all" type="button" class="btn-secondary">Fire all 10 (triggers cooldown)</button>
+        <button id="btn-attack-burst" type="button" class="btn-primary">Fire 3 sample attacks</button>
         <span id="attack-summary" class="attack-summary"></span>
       </div>
-      <p class="console-warn">&#9888;&#65039; The WAF puts a source IP into an escalating cooldown after 4 blocks in 60&nbsp;s
-        (10 minutes, doubling on repeat). That is why the default burst is only 3 requests.</p>
-      <p class="console-note">Logic flaws such as the IDOR on <code>/api/profile</code>, weak JWT auth, and the debug
-        config on <code>/api/health</code> are authorisation issues the WAF does not block &mdash; test those directly
-        with the eGov Portal, System Status link, or <code>curl</code>. Recon probes like <code>/.git/config</code>
-        are recorded as alerts but are not blocked, so they fall through to a 404. See <code>README.md</code> for the full index.</p>
+      <p class="console-warn">&#9888;&#65039; The WAF puts a source IP into an escalating cooldown after <strong>4 blocks in
+        60&nbsp;s</strong> (10 minutes, doubling on repeat), which then returns <code>429</code> for all traffic from that IP.
+        The sample button sends 3 requests so it stays under the threshold &mdash; wait at least 60&nbsp;s before running
+        more, and use the per-row <strong>Run</strong> button for one request at a time.</p>
+      <p class="console-note">Every row targets a live vulnerable feature of this portal and is matched by a blocking
+        AI-NGFW rule. Normal visitor traffic does not contain these signatures and is never blocked. See
+        <code>README.md</code> for the full feature &rarr; vulnerability index.</p>
       <div id="out-attack" class="attack-table"></div>
     </div>
   </div>

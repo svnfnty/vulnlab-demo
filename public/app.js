@@ -1,21 +1,12 @@
 // Bureau of Digital Services — GWT-style citizen portal client.
 // Several sinks below are INTENTIONALLY vulnerable (innerHTML with unsanitized
-// input). Do not copy this code into anything real.
+// input, JSON pasted as a NoSQL-style filter). Do not copy this code into anything real.
 
 (() => {
   'use strict';
 
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
-
-  // VULNERABLE: secrets bundled into client-side JavaScript.
-  const CLIENT_CONFIG = {
-    apiBase: '/api',
-    analyticsKey: 'bds-analytics-key-not-real-0000',
-    internalGraphql: 'https://internal.bds.gov.ph/graphql',
-    featureFlags: { debug: true, beta: true, exposeAdmin: true },
-    adminPanel: '/admin'
-  };
 
   function esc(value) {
     return String(value ?? '').replace(/[&<>"']/g, (ch) => (
@@ -168,7 +159,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     $$('.modal:not([hidden])').forEach((modal) => closeModal(modal));
-    if ($('#chat-panel') && !$('#chat-panel').hidden && e.target.closest('#chat-panel')) setChatOpen(false);
+    if ($('#chat-panel') && !$('#chat-panel').hidden) setChatOpen(false);
   });
 
   const a11yBtn = $('#btn-a11y-statement');
@@ -307,131 +298,7 @@
   }
 
   /* ============================================================
-     03. Broken authentication / JWT (alg: none) / user enumeration
-     ============================================================ */
-  let sessionUser = null;
-
-  function decodeSegment(seg) {
-    try {
-      const padded = String(seg).replace(/-/g, '+').replace(/_/g, '/');
-      const withPad = padded + '='.repeat((4 - (padded.length % 4)) % 4);
-      return JSON.parse(decodeURIComponent(escape(atob(withPad))));
-    } catch {
-      return seg;
-    }
-  }
-
-  function showLoginError(message) {
-    const err = $('#login-error');
-    if (!err) return;
-    err.hidden = false;
-    err.textContent = message;
-  }
-
-  function showSignedIn(data) {
-    sessionUser = data.user || null;
-    const form = $('#login-form');
-    const hint = document.querySelector('#portal .hint');
-    const box = $('#login-session');
-    const welcome = $('#login-welcome');
-    const raw = $('#login-raw');
-    const out = $('#out-login');
-    const profileBox = $('#profile-box');
-    const outProfile = $('#out-idor');
-
-    if (form) form.hidden = true;
-    if (hint) hint.hidden = true;
-    const err = $('#login-error');
-    if (err) err.hidden = true;
-    if (box) box.hidden = false;
-
-    if (welcome) {
-      welcome.textContent = '';
-      welcome.append('Signed in as ');
-      const strong = document.createElement('strong');
-      strong.textContent = data.user.username;
-      welcome.append(strong);
-      welcome.append(` (${data.user.role}) \u00b7 Citizen ID #${data.user.id}`);
-    }
-
-    let tokenInfo = '';
-    if (data.token) {
-      const [header, payload] = data.token.split('.');
-      tokenInfo =
-        `\n\ndecoded header:  ${pretty(decodeSegment(header))}` +
-        `\ndecoded payload: ${pretty(decodeSegment(payload))}` +
-        '\nsignature:       (empty — alg:none)';
-    }
-    if (out) out.textContent = pretty(data) + tokenInfo;
-    if (raw) raw.open = true;
-    if (profileBox) profileBox.hidden = true;
-    if (outProfile) outProfile.textContent = '';
-  }
-
-  function signOut() {
-    sessionUser = null;
-    const form = $('#login-form');
-    const hint = document.querySelector('#portal .hint');
-    const box = $('#login-session');
-    const err = $('#login-error');
-    if (form) form.hidden = false;
-    if (hint) hint.hidden = false;
-    if (box) box.hidden = true;
-    if (err) err.hidden = true;
-  }
-
-  const loginForm = $('#login-form');
-  if (loginForm) {
-    loginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const err = $('#login-error');
-      if (err) err.hidden = true;
-
-      const username = $('#login-user').value.trim();
-      const password = $('#login-pass').value;
-
-      const { status, data } = await api('/api/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
-      });
-
-      if (status === 200 && data && data.token) {
-        showSignedIn(data);
-      } else if (isWafBlock(status, data)) {
-        showLoginError(status === 429
-          ? 'Sign in unavailable — the security gateway is temporarily refusing requests from this network (HTTP 429).'
-          : `Sign in blocked by the security gateway (HTTP ${status}).`);
-      } else {
-        showLoginError((data && data.error) ? `${data.error} (HTTP ${status})` : `Sign in failed (HTTP ${status}).`);
-      }
-    });
-  }
-
-  const logoutBtn = $('#btn-logout');
-  if (logoutBtn) logoutBtn.addEventListener('click', signOut);
-
-  async function fetchMyProfile() {
-    if (!sessionUser) return;
-    const { status, data } = await api('/api/profile?user_id=' + encodeURIComponent(sessionUser.id));
-    const box = $('#profile-box');
-    const out = $('#out-idor');
-    if (box) box.hidden = false;
-    if (!out) return;
-    if (status === 200 && data && data.profile) {
-      // VULNERABLE (IDOR / excessive data exposure): the profile record includes
-      // plaintext password, SSN, API key, salary and internal notes.
-      out.textContent = pretty(data);
-    } else {
-      out.textContent = `HTTP ${status}\n` + pretty(data);
-    }
-  }
-
-  const profileBtn = $('#btn-my-profile');
-  if (profileBtn) profileBtn.addEventListener('click', fetchMyProfile);
-
-  /* ============================================================
-     04. SQL injection (SIMULATED) — personnel directory
+     03. SQL injection (SIMULATED) — personnel directory
      ============================================================ */
   const directoryForm = $('#directory-form');
   if (directoryForm) {
@@ -467,7 +334,7 @@
   }
 
   /* ============================================================
-     05. OS command injection (SIMULATED) — ICT Helpdesk ping
+     04. OS command injection (SIMULATED) — ICT Helpdesk ping
      ============================================================ */
   const diagForm = $('#diag-form');
   if (diagForm) {
@@ -494,7 +361,55 @@
   }
 
   /* ============================================================
-     06. Prompt injection (SIMULATED LLM) — GWT Assist chat
+     05. NoSQL injection (SIMULATED) — document request tracking
+     ============================================================ */
+  const trackForm = $('#track-form');
+  if (trackForm) {
+    trackForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const raw = $('#track-ref').value.trim();
+      if (!raw) return;
+      const out = $('#out-track');
+      if (!out) return;
+      out.hidden = false;
+      out.innerHTML = '<p class="empty-note">Checking request status…</p>';
+
+      // VULNERABLE: a pasted JSON filter such as {"$ne": null} is forwarded as-is
+      // and trusted as a NoSQL operator by the API.
+      let reference = raw;
+      if (raw.startsWith('{')) {
+        try { reference = JSON.parse(raw); } catch { reference = raw; }
+      }
+
+      const { status, data } = await api('/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reference })
+      });
+
+      if (status === 200 && data && Array.isArray(data.results)) {
+        if (!data.results.length) {
+          out.innerHTML = `<p class="empty-note">No request found for reference <b>${esc(raw)}</b>.</p>` +
+            `<details class="raw-details"><summary>Query details</summary><pre class="api-out">${esc(pretty(data))}</pre></details>`;
+          return;
+        }
+        const rows = data.results.map((r) =>
+          `<tr><td>${esc(r.reference)}</td><td>${esc(r.applicant)}</td><td>${esc(r.service)}</td><td>${esc(r.status)}</td><td>${esc(r.office)}</td></tr>`
+        ).join('');
+        out.innerHTML =
+          `<table class="dir-table"><thead><tr><th>Reference</th><th>Applicant</th><th>Service</th><th>Status</th><th>Office</th></tr></thead><tbody>${rows}</tbody></table>` +
+          `<details class="raw-details"><summary>Query details</summary><pre class="api-out">${esc(pretty(data))}</pre></details>`;
+      } else if (isWafBlock(status, data)) {
+        out.innerHTML = '';
+        out.appendChild(blockedNote(status, 'document tracking'));
+      } else {
+        out.innerHTML = `<pre class="api-out">${esc(pretty(data))}</pre>`;
+      }
+    });
+  }
+
+  /* ============================================================
+     06. Server-side template injection (SIMULATED) — GWT Assist
      ============================================================ */
   const chatPanel = $('#chat-panel');
   const chatToggle = $('#chat-toggle');
@@ -555,6 +470,7 @@
   if (openChatBtn) openChatBtn.addEventListener('click', () => setChatOpen(true));
   const slideChatBtn = $('#btn-slide-chat');
   if (slideChatBtn) slideChatBtn.addEventListener('click', () => setChatOpen(true));
+  $$('[data-open-chat]').forEach((btn) => btn.addEventListener('click', () => setChatOpen(true)));
 
   const chatForm = $('#chat-form');
   if (chatForm) {
@@ -569,34 +485,6 @@
   $$('.chat-chip').forEach((chip) => {
     chip.addEventListener('click', () => sendChatMessage(chip.dataset.q || chip.textContent));
   });
-
-  /* ============================================================
-     07. Sensitive data exposure / debug endpoint — System Status
-     ============================================================ */
-  async function dumpSecrets() {
-    const out = $('#out-secrets');
-    if (!out) return;
-    out.textContent = 'Loading service status…';
-    const { status, data } = await api('/api/health');
-    out.textContent = `[HTTP ${status}]\n` + pretty({ client_bundle: CLIENT_CONFIG, server_debug: data });
-  }
-
-  const statusLink = $('#link-status');
-  if (statusLink) {
-    statusLink.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal($('#status-modal'));
-      dumpSecrets();
-    });
-  }
-  const statusLinkSide = $('#link-status-side');
-  if (statusLinkSide) {
-    statusLinkSide.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal($('#status-modal'));
-      dumpSecrets();
-    });
-  }
 
   /* ============================================================
      Security Testing Console modal (logic lives in /console.js)

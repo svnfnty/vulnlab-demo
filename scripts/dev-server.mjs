@@ -45,6 +45,10 @@ const server = http.createServer(async (req, res) => {
         res.end(JSON.stringify(obj));
         return res;
       };
+      res.send = (body) => {
+        res.end(String(body));
+        return res;
+      };
       req.query = Object.fromEntries(url.searchParams);
       if (req.method === 'POST' || req.method === 'PUT') {
         const chunks = [];

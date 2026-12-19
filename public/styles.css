@@ -656,29 +656,12 @@ textarea { resize: vertical; }
 .form-note { font-size: 0.8rem; color: var(--green); }
 .form-note.error { color: #b42318; }
 
-.session-box {
-  border-top: 1px dashed var(--line);
-  padding-top: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.welcome-line { margin: 0; font-size: 0.88rem; color: #24384e; }
-.welcome-line strong { color: var(--navy); }
-.session-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .raw-details summary {
   cursor: pointer;
   font-size: 0.77rem;
   font-weight: 600;
   color: var(--blue);
   margin: 2px 0 6px;
-}
-.profile-box h4, #profile-box h4 {
-  margin: 4px 0 6px;
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: var(--navy);
 }
 .api-out {
   margin: 0;
@@ -835,6 +818,14 @@ textarea { resize: vertical; }
   color: var(--navy);
 }
 .tr-card p { margin: 0 !important; font-size: 0.77rem !important; line-height: 1.45 !important; color: var(--muted); }
+.transparency-downloads { margin-top: 16px; }
+.transparency-downloads h4 {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--navy);
+}
 
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -1166,7 +1157,7 @@ textarea { resize: vertical; }
 .attack-table:empty { display: none; }
 .attack-row {
   display: grid;
-  grid-template-columns: minmax(130px, 1fr) 56px 64px minmax(120px, 1.1fr) minmax(150px, 1.2fr);
+  grid-template-columns: minmax(120px, 1fr) 54px 62px minmax(110px, 1fr) minmax(130px, 1.1fr) 52px;
   gap: 8px;
   align-items: center;
   padding: 7px 9px;
@@ -1182,6 +1173,18 @@ textarea { resize: vertical; }
 .attack-row .limited { color: #8a5a00; }
 .attack-row .err { color: #8a5a00; }
 .attack-row .evt { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.attack-row .run-btn {
+  padding: 4px 8px;
+  border: 1px solid #b9c6d6;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--navy);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+.attack-row .run-btn:hover { background: #eef4fb; }
+.attack-row .run-btn:disabled { opacity: 0.5; cursor: default; }
 
 /* ---------------- Standalone Security Testing Console page ---------------- */
 .console-page {
