@@ -34,9 +34,9 @@ export default function handler(req, res) {
       rows = USERS.filter((u) => u.username === q).map(publicUser);
     }
 
-    return res.status(200).json({ simulated: true, sql, rowCount: rows.length, rows });
+    return res.status(200).json({ sql, rowCount: rows.length, rows });
   } catch (err) {
     // VULNERABLE: verbose error leaks SQL text and stack trace.
-    return res.status(500).json({ simulated: true, sql, error: err.message, stack: err.stack });
+    return res.status(500).json({ sql, error: err.message, stack: err.stack });
   }
 }

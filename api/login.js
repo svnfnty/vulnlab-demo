@@ -30,7 +30,7 @@ export default function handler(req, res) {
   let body = req.body;
   if (typeof body === 'string') {
     try { body = JSON.parse(body); } catch {
-      return res.status(400).json({ error: 'Body is not valid JSON', received: body });
+      return res.status(400).json({ error: 'Body is not valid JSON' });
     }
   }
   body = body || {};
@@ -57,9 +57,7 @@ export default function handler(req, res) {
 
   return res.status(200).json({
     ok: true,
-    bypassed: Boolean(operatorBypass),
     user: { id: user.id, username: user.username, role: user.role },
-    token: makeToken(user),
-    warning: 'Token uses alg:none and is never verified. Password check accepts operator objects.'
+    token: makeToken(user)
   });
 }

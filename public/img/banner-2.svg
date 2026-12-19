@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Transparent and accountable governance">
+  <defs>
+    <linearGradient id="b2bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#082f36"/>
+      <stop offset="55%" stop-color="#0c4f58"/>
+      <stop offset="100%" stop-color="#11737d"/>
+    </linearGradient>
+    <linearGradient id="b2doc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9f7f6"/>
+    </linearGradient>
+    <pattern id="b2dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#ffffff" opacity="0.09"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="520" fill="url(#b2bg)"/>
+  <rect width="1600" height="520" fill="url(#b2dots)"/>
+  <circle cx="1240" cy="260" r="300" fill="#f4b400" opacity="0.1"/>
+  <circle cx="1240" cy="260" r="220" fill="none" stroke="#8fe3dc" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="8 12"/>
+  <!-- clipboard / report -->
+  <g transform="translate(1020 88)">
+    <rect x="0" y="-14" width="330" height="392" rx="18" fill="#06242a" opacity="0.55"/>
+    <rect x="14" y="0" width="330" height="372" rx="18" fill="url(#b2doc)"/>
+    <rect x="118" y="-12" width="122" height="34" rx="12" fill="#f4b400"/>
+    <circle cx="179" cy="5" r="9" fill="#06242a"/>
+    <rect x="48" y="52" width="180" height="15" rx="7.5" fill="#0c4f58"/>
+    <rect x="48" y="78" width="120" height="10" rx="5" fill="#9cc7c9"/>
+    <!-- bar chart -->
+    <g transform="translate(48 132)">
+      <line x1="0" y1="126" x2="262" y2="126" stroke="#b9d9da" stroke-width="2"/>
+      <rect x="8" y="76" width="32" height="50" rx="5" fill="#11737d"/>
+      <rect x="56" y="46" width="32" height="80" rx="5" fill="#17579c"/>
+      <rect x="104" y="62" width="32" height="64" rx="5" fill="#11737d"/>
+      <rect x="152" y="24" width="32" height="102" rx="5" fill="#f4b400"/>
+      <rect x="200" y="6" width="32" height="120" rx="5" fill="#1f8a4c"/>
+    </g>
+    <rect x="48" y="292" width="262" height="10" rx="5" fill="#c6e0e1"/>
+    <rect x="48" y="314" width="200" height="10" rx="5" fill="#d8eaea"/>
+    <rect x="48" y="336" width="150" height="10" rx="5" fill="#d8eaea"/>
+  </g>
+  <!-- shield -->
+  <g transform="translate(1384 286)">
+    <path d="M46 0 L 112 24 L 112 86 C 112 130 82 158 46 176 C 10 158 -20 130 -20 86 L -20 24 Z" fill="#f4b400" stroke="#ffffff" stroke-width="5" transform="translate(20)"/>
+    <path d="M 30 88 l 16 16 l 32 -36" fill="none" stroke="#082f36" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- coins -->
+  <g fill="#f4b400" opacity="0.9">
+    <circle cx="958" cy="136" r="26"/><circle cx="958" cy="136" r="19" fill="none" stroke="#fff3c4" stroke-width="3"/>
+    <circle cx="960" cy="410" r="20" opacity="0.75"/>
+  </g>
+  <!-- floating label -->
+  <g transform="translate(878 250)">
+    <rect x="0" y="0" width="182" height="52" rx="26" fill="#ffffff" opacity="0.95"/>
+    <circle cx="27" cy="26" r="14" fill="#11737d"/>
+    <path d="M 20 26 l 5 5 l 9 -10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="52" y="16" width="108" height="8" rx="4" fill="#0c4f58"/>
+    <rect x="52" y="30" width="76" height="7" rx="3.5" fill="#a9cfd1"/>
+  </g>
+  <path d="M0 474 C 280 430 520 492 760 460 C 1000 428 1240 490 1600 446 L1600 520 L0 520 Z" fill="#05232a" opacity="0.7"/>
+</svg>

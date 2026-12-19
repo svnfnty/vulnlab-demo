@@ -8,23 +8,23 @@ const FAKE_FS = {
     'root:x:0:0:root:/root:/bin/bash',
     'daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin',
     'www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin',
-    'vulnlab:x:1000:1000:VulnLab:/home/vulnlab:/bin/bash'
+    'bds:x:1000:1000:BDS Portal:/home/bds:/bin/bash'
   ].join('\n'),
-  '/etc/hostname': 'vulnlab-fn-01\n',
+  '/etc/hostname': 'bds-portal-fn-01\n',
   '/flag.txt': 'FLAG{command_injection_simulated_0x1}\n',
-  '/home/vulnlab/notes.txt': 'TODO: remove the diagnostics endpoint before launch\n'
+  '/home/bds/notes.txt': 'TODO: remove the diagnostics endpoint before launch\n'
 };
 
 function fakeShell(cmd) {
   const c = cmd.trim();
-  if (c === 'whoami') return ['vulnlab'];
-  if (c === 'id') return ['uid=1000(vulnlab) gid=1000(vulnlab) groups=1000(vulnlab)'];
+  if (c === 'whoami') return ['bds'];
+  if (c === 'id') return ['uid=1000(bds) gid=1000(bds) groups=1000(bds)'];
   if (c === 'pwd') return ['/var/task'];
   if (c === 'ls' || c === 'ls /' || c === 'ls -la') {
     return ['bin  etc  home  tmp  usr  var  flag.txt'];
   }
   if (c === 'env' || c === 'printenv') {
-    return ['NODE_ENV=production', 'DATABASE_URL=postgres://admin:SuperSecret123@db.internal:5432/vulnlab', 'JWT_SECRET=hunter2'];
+    return ['NODE_ENV=production', 'DATABASE_URL=postgres://bds_admin:SuperSecret123@db.internal:5432/bds_portal', 'JWT_SECRET=hunter2'];
   }
   const cat = /^cat\s+(.+)$/.exec(c);
   if (cat) {
@@ -41,7 +41,7 @@ export default function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
 
   const raw = Array.isArray(req.query.host) ? req.query.host[0] : (req.query.host ?? '');
-  const host = String(raw || '127.0.0.1');
+  const host = String(raw || 'hub.bds.gov.ph');
 
   // VULNERABLE: unescaped interpolation into a shell command.
   const command = `ping -c 1 ${host}`;
@@ -51,9 +51,9 @@ export default function handler(req, res) {
   const [primary, ...injected] = parts;
 
   const lines = [
-    `PING ${primary} (127.0.0.1): 56 data bytes`,
-    '64 bytes from 127.0.0.1: icmp_seq=0 ttl=64 time=0.041 ms',
-    `1 packets transmitted, 1 received, 0% packet loss`
+    `PING ${primary} (10.10.0.25): 56 data bytes`,
+    '64 bytes from 10.10.0.25: icmp_seq=0 ttl=57 time=0.041 ms',
+    '1 packets transmitted, 1 received, 0% packet loss'
   ];
 
   for (const cmd of injected) {
@@ -62,8 +62,7 @@ export default function handler(req, res) {
   }
 
   return res.status(200).json({
-    simulated: true,
-    note: 'Fake shell for training. No real commands are executed.',
+    host,
     command,
     output: lines.join('\n')
   });

@@ -10,7 +10,6 @@ export default function handler(req, res) {
   if (raw == null || raw === '') {
     return res.status(400).json({
       error: 'user_id query parameter is required',
-      verbose: "SELECT * FROM profiles WHERE id = <user_id>  -- no authorization check is performed",
       hint: 'Try /api/profile?user_id=1'
     });
   }
@@ -22,5 +21,5 @@ export default function handler(req, res) {
   }
 
   // VULNERABLE: returns PII + secrets + plaintext password for any id.
-  return res.status(200).json({ authChecked: false, profile: user });
+  return res.status(200).json({ profile: user });
 }

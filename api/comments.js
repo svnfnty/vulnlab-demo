@@ -1,5 +1,5 @@
 // VULNERABLE: stored XSS sink.
-// Comments are stored and returned exactly as submitted (no encoding, no sanitization).
+// Feedback entries are stored and returned exactly as submitted (no encoding, no sanitization).
 
 import { COMMENTS } from './_lib.js';
 
@@ -7,10 +7,7 @@ export default function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
 
   if (req.method === 'GET') {
-    return res.status(200).json({
-      comments: COMMENTS,
-      warning: 'Comments are rendered with innerHTML in the client.'
-    });
+    return res.status(200).json({ comments: COMMENTS });
   }
 
   if (req.method === 'POST') {
@@ -35,7 +32,7 @@ export default function handler(req, res) {
     COMMENTS.push(comment);
     if (COMMENTS.length > 50) COMMENTS.shift();
 
-    return res.status(201).json({ comment, storedUnsanitized: true });
+    return res.status(201).json({ comment });
   }
 
   res.setHeader('Allow', 'GET, POST');

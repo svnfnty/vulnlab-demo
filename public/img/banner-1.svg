@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Digital services for every Filipino">
+  <defs>
+    <linearGradient id="b1bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071d3a"/>
+      <stop offset="55%" stop-color="#0f3566"/>
+      <stop offset="100%" stop-color="#17579c"/>
+    </linearGradient>
+    <radialGradient id="b1sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd45c" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#f4b400" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f4b400" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="b1grid" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M46 0H0V46" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="b1screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8f1fb"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="520" fill="url(#b1bg)"/>
+  <rect width="1600" height="520" fill="url(#b1grid)"/>
+  <circle cx="1255" cy="235" r="250" fill="url(#b1sun)"/>
+  <g opacity="0.95">
+    <circle cx="1255" cy="235" r="150" fill="none" stroke="#ffd45c" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 10"/>
+    <g fill="#f4b400">
+      <polygon points="1255,120 1261,137 1279,137 1264,148 1270,165 1255,155 1240,165 1246,148 1231,137 1249,137"/>
+    </g>
+  </g>
+  <!-- laptop -->
+  <g transform="translate(1010 150)">
+    <rect x="-8" y="-8" width="452" height="286" rx="20" fill="#0b284e"/>
+    <rect x="0" y="0" width="436" height="270" rx="14" fill="url(#b1screen)"/>
+    <rect x="0" y="0" width="436" height="40" rx="14" fill="#e3edf8"/>
+    <circle cx="22" cy="20" r="5" fill="#c8102e"/><circle cx="40" cy="20" r="5" fill="#f4b400"/><circle cx="58" cy="20" r="5" fill="#1f8a4c"/>
+    <rect x="84" y="13" width="290" height="14" rx="7" fill="#c9d9ec"/>
+    <rect x="22" y="62" width="116" height="82" rx="9" fill="#17579c"/>
+    <rect x="34" y="76" width="46" height="8" rx="4" fill="#ffd45c"/>
+    <rect x="34" y="94" width="78" height="7" rx="3.5" fill="#cfe2f7"/>
+    <rect x="34" y="110" width="62" height="7" rx="3.5" fill="#cfe2f7"/>
+    <rect x="154" y="62" width="116" height="82" rx="9" fill="#0e7a6f"/>
+    <rect x="166" y="76" width="46" height="8" rx="4" fill="#ffd45c"/>
+    <rect x="166" y="94" width="78" height="7" rx="3.5" fill="#d3f2ee"/>
+    <rect x="166" y="110" width="62" height="7" rx="3.5" fill="#d3f2ee"/>
+    <rect x="286" y="62" width="122" height="82" rx="9" fill="#6b46c1"/>
+    <rect x="298" y="76" width="46" height="8" rx="4" fill="#ffd45c"/>
+    <rect x="298" y="94" width="82" height="7" rx="3.5" fill="#e7defc"/>
+    <rect x="298" y="110" width="66" height="7" rx="3.5" fill="#e7defc"/>
+    <rect x="22" y="160" width="240" height="13" rx="6.5" fill="#17579c"/>
+    <rect x="22" y="184" width="386" height="9" rx="4.5" fill="#c9d9ec"/>
+    <rect x="22" y="202" width="330" height="9" rx="4.5" fill="#d9e5f3"/>
+    <rect x="22" y="228" width="92" height="24" rx="12" fill="#f4b400"/>
+    <rect x="126" y="228" width="92" height="24" rx="12" fill="#dbe8f7"/>
+  </g>
+  <rect x="1002" y="436" width="452" height="16" rx="8" fill="#0a2243"/>
+  <!-- phone -->
+  <g transform="translate(1452 214)">
+    <rect x="0" y="0" width="104" height="196" rx="18" fill="#0b284e" stroke="#4f8cc9" stroke-width="2"/>
+    <rect x="8" y="16" width="88" height="164" rx="10" fill="#f4f8fd"/>
+    <rect x="20" y="34" width="64" height="9" rx="4.5" fill="#17579c"/>
+    <rect x="20" y="54" width="64" height="38" rx="7" fill="#d9e8f9"/>
+    <rect x="20" y="102" width="64" height="38" rx="7" fill="#e7defc"/>
+    <rect x="20" y="150" width="64" height="16" rx="8" fill="#f4b400"/>
+    <circle cx="52" cy="9" r="3" fill="#4f8cc9"/>
+  </g>
+  <!-- floating badges -->
+  <g transform="translate(890 96)">
+    <rect x="0" y="0" width="176" height="50" rx="25" fill="#ffffff" opacity="0.96"/>
+    <circle cx="27" cy="25" r="14" fill="#1f8a4c"/>
+    <path d="M 20 25 l 5 5 l 9 -10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="52" y="15" width="104" height="8" rx="4" fill="#17579c"/>
+    <rect x="52" y="29" width="76" height="7" rx="3.5" fill="#b7cbe2"/>
+  </g>
+  <g transform="translate(920 392)">
+    <rect x="0" y="0" width="150" height="46" rx="23" fill="#ffffff" opacity="0.95"/>
+    <circle cx="25" cy="23" r="13" fill="#f4b400"/>
+    <path d="M 19 23 l 4 4 l 8 -8" fill="none" stroke="#0b284e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="48" y="13" width="86" height="8" rx="4" fill="#17579c"/>
+    <rect x="48" y="26" width="62" height="7" rx="3.5" fill="#b7cbe2"/>
+  </g>
+  <!-- horizon -->
+  <path d="M0 470 C 260 430 430 490 660 458 C 900 424 1120 486 1370 452 C 1470 438 1550 452 1600 444 L1600 520 L0 520 Z" fill="#05162d" opacity="0.75"/>
+</svg>
