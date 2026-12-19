@@ -4,6 +4,8 @@
 > It exists to teach and demo application-security concepts (and to act as a test target for security tooling).
 > Never collect real credentials or data with it. Never copy these patterns into anything real.
 
+**Live demo:** https://vulnlab-demo.vercel.app · **Source:** https://github.com/svnfnty/vulnlab-demo
+
 VulnLab is a tiny (zero-dependency) Node app designed for **Vercel**: a static frontend in `public/`
 and serverless API endpoints in `api/`. Every endpoint demonstrates one classic vulnerability class.
 
