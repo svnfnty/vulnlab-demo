@@ -26,6 +26,20 @@ and serverless API endpoints in `api/`. Every endpoint demonstrates one classic 
 | 11 | Sensitive data exposure / debug endpoint | `api/health.js`, `public/app.js` | Visit `/api/health` — DB URL, keys, JWT secret |
 | 12 | Missing security headers, verbose errors | all `api/*` | Responses include SQL text/stack hints on failure |
 
+| 12 | Live attack traffic demo *(test tool)* | `public/app.js` (`runAttackDemo`) | **Fire 3 attacks** button on the page — sends real XSS/SQLi/traversal/SSTI/Log4Shell/NoSQLi/recon/redirect payloads to this origin. Point a WAF (e.g. AI-NGFW on Railway) at the deployment and they are blocked (`403` + `x-ai-ngfw-event-id`) and recorded |
+| 13 | No rate limiting on the attack tool itself | `public/app.js` | Clicking *Fire all 10* makes the WAF's per-IP cooldown (4 blocks/60 s) kick in — by design, to demo the cooldown |
+
+### Capturing traffic in a WAF
+
+* The default WAF telemetry mode `alerts` only ships **blocked / flagged / 5xx** requests to the control
+  plane — benign page views and allowed API calls are not recorded. Use `WAF_TELEMETRY_MODE=all` if you
+  want every request captured.
+* The WAF only sees traffic sent to **its** URL. Requests sent directly to the origin (e.g. the Vercel
+  alias) bypass it.
+* The **Live attack traffic demo** card fires real attack requests from the browser to the current origin:
+  through the WAF URL they return `403` with `x-ai-ngfw-blocked: true` and a WAF event ID; on the bare
+  origin they reach the app. Use the 3-attack burst for demos (4 blocks within 60 s triggers a cooldown).
+
 ### What is *simulated* on purpose
 
 * **SQL injection** runs against a tiny in-memory string-matcher (`api/users.js`), not a real database.
