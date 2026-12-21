@@ -1,8 +1,6 @@
 # VulnLab — GWT Government Portal (intentionally vulnerable demo)
 
 > ⚠️ **WARNING: THIS APPLICATION IS DELIBERATELY INSECURE.**
-> It exists to teach and demo application-security concepts (and to act as a test target for security tooling).
-> Never collect real credentials or data with it. Never copy these patterns into anything real.
 
 **Live demo (WAF-protected):** https://app-vulnlabdemo-production.up.railway.app/ · **Source:** https://github.com/svnfnty/vulnlab-demo
 
